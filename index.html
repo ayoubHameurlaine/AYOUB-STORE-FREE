@@ -55,7 +55,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <article class="app"><div class="app-icon">S</div><h2>Send Files to TV 1.3.4</h2><a href="https://www.mediafire.com/file/q6z0nevnt56j5eb/Send_files_to_TV_1.3.4.apk/file" target="_blank" rel="noopener">تحميل التطبيق</a></article>
     <article class="app"><div class="app-icon">Y</div><h2>Yacine TV 3.2</h2><a href="https://raw.githubusercontent.com/yacinetv2/yacinetv2.3/refs/heads/main/YacineTV_____V3.2.apk" target="_blank" rel="noopener">تحميل التطبيق</a></article>
     <article class="app"><div class="app-icon">Y</div><h2>YTV Player 16.0</h2><a href="https://raw.githubusercontent.com/yacinetv2/ytv11.0/refs/heads/main/YTVPlayer-16.0.apk" target="_blank" rel="noopener">تحميل التطبيق</a></article>
-    <article class="app"><div class="app-icon">F</div><h2>FlixVision 4.4.0r</h2><a href="https://www.mediafire.com/file/ktla51u8f7isty9/FlixVision_v4.4.0r/file" target="_blank" rel="noopener">تحميل التطبيق</a></article>
+    <article class="app"><div class="app-icon">F</div><h2>FlixVision 4.4.0r</h2><a href="https://www.mediafire.com/file/ktla51u8f7isty9/FlixVision_v4.4.0r/file" onclick="return protectFlixVision(event, this)">تحميل التطبيق</a></article>
   </section>
   <div class="empty" id="empty">لا توجد تطبيقات مطابقة للبحث.</div>
 </main>
@@ -71,20 +71,15 @@ search.addEventListener('input',()=>{
 });
 
 // Password protection for FlixVision only
-const flixVisionCard = cards.find(card => card.querySelector('h2')?.textContent.toLowerCase().includes('flixvision'));
-if (flixVisionCard) {
-  const flixVisionLink = flixVisionCard.querySelector('a');
-  if (flixVisionLink) {
-    flixVisionLink.addEventListener('click', (event) => {
-      event.preventDefault();
-      const enteredPassword = window.prompt('هذا التطبيق محمي برقم سري. أدخل الرقم السري للمتابعة:');
-      if (enteredPassword === '2808') {
-        window.open(flixVisionLink.href, '_blank', 'noopener');
-      } else if (enteredPassword !== null) {
-        window.alert('الرقم السري غير صحيح.');
-      }
-    });
+function protectFlixVision(event, link) {
+  event.preventDefault();
+  const enteredPassword = window.prompt('هذا التطبيق محمي برقم سري. أدخل الرقم السري للمتابعة:');
+  if (enteredPassword === '2808') {
+    window.location.href = link.href;
+  } else if (enteredPassword !== null) {
+    window.alert('الرقم السري غير صحيح.');
   }
+  return false;
 }
 </script>
 </body>
