@@ -69,6 +69,23 @@ search.addEventListener('input',()=>{
  cards.forEach(card=>{const match=card.innerText.toLowerCase().includes(q);card.style.display=match?'flex':'none';if(match)shown++});
  empty.style.display=shown?'none':'block';
 });
+
+// Password protection for FlixVision only
+const flixVisionCard = cards.find(card => card.querySelector('h2')?.textContent.toLowerCase().includes('flixvision'));
+if (flixVisionCard) {
+  const flixVisionLink = flixVisionCard.querySelector('a');
+  if (flixVisionLink) {
+    flixVisionLink.addEventListener('click', (event) => {
+      event.preventDefault();
+      const enteredPassword = window.prompt('هذا التطبيق محمي برقم سري. أدخل الرقم السري للمتابعة:');
+      if (enteredPassword === '2808') {
+        window.open(flixVisionLink.href, '_blank', 'noopener');
+      } else if (enteredPassword !== null) {
+        window.alert('الرقم السري غير صحيح.');
+      }
+    });
+  }
+}
 </script>
 </body>
 </html>
